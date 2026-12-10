@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PAQUETE 2: completar (operaciones del lote y resultados por operación). -->
+    <record id="walvy_beneficiary_batch_view_list" model="ir.ui.view">
+        <field name="name">walvy.beneficiary.batch.list</field>
+        <field name="model">walvy.beneficiary.batch</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="create_date"/>
+                <field name="batch_id"/>
+                <field name="contract_id"/>
+                <field name="received"/>
+                <field name="accepted"/>
+                <field name="rejected"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="walvy_beneficiary_batch_action" model="ir.actions.act_window">
+        <field name="name">Lotes de beneficiarios</field>
+        <field name="res_model">walvy.beneficiary.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

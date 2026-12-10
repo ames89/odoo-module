@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_walvy_root" name="Walvy" sequence="90"
+              groups="walvy_integration.group_walvy_operator"/>
+
+    <menuitem id="menu_walvy_beneficiaries" name="Beneficiarios" parent="menu_walvy_root" sequence="10"/>
+    <menuitem id="menu_walvy_beneficiary" parent="menu_walvy_beneficiaries"
+              action="walvy_beneficiary_action" sequence="10"/>
+    <menuitem id="menu_walvy_beneficiary_import" parent="menu_walvy_beneficiaries"
+              action="walvy_beneficiary_import_action" sequence="20"
+              groups="walvy_integration.group_walvy_manager"/>
+    <menuitem id="menu_walvy_beneficiary_batch" parent="menu_walvy_beneficiaries"
+              action="walvy_beneficiary_batch_action" sequence="30"/>
+
+    <menuitem id="menu_walvy_monitor" name="Monitor" parent="menu_walvy_root" sequence="20"/>
+    <menuitem id="menu_walvy_outbox" parent="menu_walvy_monitor" action="walvy_outbox_action" sequence="10"/>
+    <menuitem id="menu_walvy_inbox" parent="menu_walvy_monitor" action="walvy_inbox_action" sequence="20"/>
+
+    <menuitem id="menu_walvy_config" name="Configuración" parent="menu_walvy_root" sequence="90"
+              action="walvy_config_settings_action"
+              groups="walvy_integration.group_walvy_manager"/>
+</odoo>

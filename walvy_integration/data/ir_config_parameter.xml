@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Valores iniciales del contrato (2.1, 2.9, 4). Editables en Ajustes > Walvy.
+         Las claves HMAC NO van aquí: ver services/secrets.py. -->
+    <record id="param_base_url" model="ir.config_parameter">
+        <field name="key">walvy.base_url</field>
+        <field name="value">https://api-dev.walvy.cl</field>
+    </record>
+    <record id="param_path_contracts" model="ir.config_parameter">
+        <field name="key">walvy.path_contracts</field>
+        <field name="value">/integrations/odoo/v1/contracts/events</field>
+    </record>
+    <record id="param_path_batches" model="ir.config_parameter">
+        <field name="key">walvy.path_batches</field>
+        <field name="value">/integrations/odoo/v1/beneficiaries/batches</field>
+    </record>
+    <record id="param_timeout" model="ir.config_parameter">
+        <field name="key">walvy.timeout</field>
+        <field name="value">30</field>
+    </record>
+    <record id="param_max_attempts" model="ir.config_parameter">
+        <field name="key">walvy.max_attempts</field>
+        <field name="value">6</field>
+    </record>
+    <record id="param_backoff" model="ir.config_parameter">
+        <field name="key">walvy.backoff</field>
+        <field name="value">60,300,900,3600,14400</field>
+    </record>
+    <record id="param_batch_size" model="ir.config_parameter">
+        <field name="key">walvy.batch_size</field>
+        <field name="value">100</field>
+    </record>
+    <record id="param_dispatch_enabled" model="ir.config_parameter">
+        <field name="key">walvy.dispatch_enabled</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_inbound_enabled" model="ir.config_parameter">
+        <field name="key">walvy.inbound_enabled</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_timestamp_window" model="ir.config_parameter">
+        <field name="key">walvy.timestamp_window</field>
+        <field name="value">300</field>
+    </record>
+    <record id="param_nonce_ttl" model="ir.config_parameter">
+        <field name="key">walvy.nonce_ttl</field>
+        <field name="value">600</field>
+    </record>
+    <record id="param_retention_days" model="ir.config_parameter">
+        <field name="key">walvy.retention_days</field>
+        <field name="value">90</field>
+    </record>
+    <record id="param_max_body_bytes" model="ir.config_parameter">
+        <field name="key">walvy.max_body_bytes</field>
+        <field name="value">1048576</field>
+    </record>
+</odoo>

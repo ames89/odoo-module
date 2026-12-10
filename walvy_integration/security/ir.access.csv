@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_walvy_outbox_operator,walvy.outbox operator,walvy.outbox,group_walvy_operator,r,
+access_walvy_outbox_manager,walvy.outbox manager,walvy.outbox,group_walvy_manager,ru,
+access_walvy_outbox_attempt_operator,walvy.outbox.attempt operator,walvy.outbox.attempt,group_walvy_operator,r,
+access_walvy_inbox_operator,walvy.inbox operator,walvy.inbox,group_walvy_operator,r,
+access_walvy_request_nonce_manager,walvy.request.nonce manager,walvy.request.nonce,group_walvy_manager,r,
+access_walvy_beneficiary_operator,walvy.beneficiary operator,walvy.beneficiary,group_walvy_operator,r,
+access_walvy_beneficiary_manager,walvy.beneficiary manager,walvy.beneficiary,group_walvy_manager,cru,
+access_walvy_beneficiary_batch_operator,walvy.beneficiary.batch operator,walvy.beneficiary.batch,group_walvy_operator,r,
+access_walvy_beneficiary_batch_manager,walvy.beneficiary.batch manager,walvy.beneficiary.batch,group_walvy_manager,cru,
+access_walvy_beneficiary_import_manager,walvy.beneficiary.import manager,walvy.beneficiary.import,group_walvy_manager,crud,

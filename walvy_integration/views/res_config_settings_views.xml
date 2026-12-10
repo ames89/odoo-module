@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.walvy</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Walvy" name="walvy_integration" groups="walvy_integration.group_walvy_manager">
+                    <block title="Conexión con Walvy" name="walvy_connection">
+                        <setting string="URL base y rutas" help="Rutas provisorias del contrato; cambiarlas no requiere desarrollo.">
+                            <div class="content-group">
+                                <div class="row"><label for="walvy_base_url" class="col-lg-4"/><field name="walvy_base_url"/></div>
+                                <div class="row"><label for="walvy_path_contracts" class="col-lg-4"/><field name="walvy_path_contracts"/></div>
+                                <div class="row"><label for="walvy_path_batches" class="col-lg-4"/><field name="walvy_path_batches"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Claves HMAC" help="Se leen del entorno u odoo.conf (walvy_out_key_id, walvy_out_secret, walvy_in_keys). Nunca se guardan en la base.">
+                            <div class="content-group">
+                                <div class="row"><label for="walvy_out_key_status" class="col-lg-4"/><field name="walvy_out_key_status"/></div>
+                                <div class="row"><label for="walvy_in_key_status" class="col-lg-4"/><field name="walvy_in_key_status"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Envío a Walvy activo" help="Interruptor de la cola saliente. Activar también la acción planificada.">
+                            <field name="walvy_dispatch_enabled"/>
+                        </setting>
+                        <setting string="Recepción de avisos activa" help="Si está apagado, /walvy/v1/events responde 503.">
+                            <field name="walvy_inbound_enabled"/>
+                        </setting>
+                        <setting string="Usuario de servicio" help="Usuario con el que se aplican los avisos entrantes.">
+                            <field name="walvy_service_user_id"/>
+                        </setting>
+                    </block>
+                    <block title="Reintentos y límites" name="walvy_retries">
+                        <setting string="Reintentos" help="Contrato 2.9: 6 intentos; 1 min, 5 min, 15 min, 1 h, 4 h.">
+                            <div class="content-group">
+                                <div class="row"><label for="walvy_timeout" class="col-lg-4"/><field name="walvy_timeout"/></div>
+                                <div class="row"><label for="walvy_max_attempts" class="col-lg-4"/><field name="walvy_max_attempts"/></div>
+                                <div class="row"><label for="walvy_backoff" class="col-lg-4"/><field name="walvy_backoff"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Límites" help="Lote máximo, ventana de timestamp y retenciones.">
+                            <div class="content-group">
+                                <div class="row"><label for="walvy_batch_size" class="col-lg-4"/><field name="walvy_batch_size"/></div>
+                                <div class="row"><label for="walvy_timestamp_window" class="col-lg-4"/><field name="walvy_timestamp_window"/></div>
+                                <div class="row"><label for="walvy_nonce_ttl" class="col-lg-4"/><field name="walvy_nonce_ttl"/></div>
+                                <div class="row"><label for="walvy_retention_days" class="col-lg-4"/><field name="walvy_retention_days"/></div>
+                                <div class="row"><label for="walvy_max_body_bytes" class="col-lg-4"/><field name="walvy_max_body_bytes"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="walvy_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Ajustes Walvy</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'walvy_integration'}</field>
+    </record>
+</odoo>

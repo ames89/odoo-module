@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Todos inactivos: activar solo cuando el ambiente esté autorizado (guía paso 6). -->
+    <record id="ir_cron_walvy_dispatch" model="ir.cron">
+        <field name="name">Walvy: enviar cola y reintentos</field>
+        <field name="model_id" ref="model_walvy_outbox"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_dispatch()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="False"/>
+    </record>
+    <record id="ir_cron_walvy_build_batches" model="ir.cron">
+        <field name="name">Walvy: armar lotes de beneficiarios</field>
+        <field name="model_id" ref="model_walvy_beneficiary_batch"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_build_batches()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="False"/>
+    </record>
+    <record id="ir_cron_walvy_gc" model="ir.cron">
+        <field name="name">Walvy: limpieza de anti-replay e idempotencia</field>
+        <field name="model_id" ref="model_walvy_request_nonce"/>
+        <field name="state">code</field>
+        <field name="code">model._gc_expired()
+env['walvy.inbox']._gc_old_entries()
+env['walvy.outbox']._gc_old_events()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

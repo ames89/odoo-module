@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PAQUETE 2 -->
+    <record id="walvy_beneficiary_import_view_form" model="ir.ui.view">
+        <field name="name">walvy.beneficiary.import.form</field>
+        <field name="model">walvy.beneficiary.import</field>
+        <field name="arch" type="xml">
+            <form string="Importar beneficiarios">
+                <group>
+                    <field name="partner_id"/>
+                    <field name="file" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Validar e importar" class="btn-primary"/>
+                    <button special="cancel" string="Cancelar"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="walvy_beneficiary_import_action" model="ir.actions.act_window">
+        <field name="name">Importar beneficiarios</field>
+        <field name="res_model">walvy.beneficiary.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
